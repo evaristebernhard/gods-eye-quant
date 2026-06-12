@@ -1,14 +1,26 @@
-# Data Platform Architecture
+# GodsEye Quant Architecture
 
-This document captures the initial repository direction for the GodsEye data platform.
+This document captures the initial repository direction for `gods-eye-quant`, the main GodsEye quantitative systems repository. The Python package uses the unified `godseye_quant` namespace so that each domain module shares one repository boundary and one import root.
 
-## Goals
+## Repository module model
+
+The repository currently contains the `godseye_quant.data_platform` module. Future modules should be added as siblings under `godseye_quant`, for example:
+
+- `godseye_quant.research`
+- `godseye_quant.strategy`
+- `godseye_quant.execution`
+- `godseye_quant.risk`
+
+This keeps repository identity, package metadata, documentation, imports, and CI aligned as the codebase expands.
+
+## Data platform goals
 
 - Provide a reliable foundation for market, reference, and derived quantitative data.
 - Keep ingestion, validation, transformation, storage, and serving concerns clearly separated.
 - Make local development and CI checks reproducible from the first commit.
+- Expose data capabilities as `godseye_quant.data_platform` instead of as a standalone package.
 
-## Initial layers
+## Initial data platform layers
 
 1. **Ingestion**: adapters that pull data from upstream market-data, broker, and internal sources.
 2. **Validation**: schema, freshness, and quality checks before data is promoted downstream.
