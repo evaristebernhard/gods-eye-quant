@@ -3,9 +3,9 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "data-platform"
+name = "gods-eye-quant"
 version = "0.1.0"
-description = "Foundational Python package for the GodsEye quantitative data platform."
+description = "Main GodsEye Quant repository package with data, research, strategy, execution, and risk modules."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
@@ -30,8 +30,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/thegodseye/data-platform"
-Repository = "https://github.com/thegodseye/data-platform"
+Homepage = "https://github.com/thegodseye/gods-eye-quant"
+Repository = "https://github.com/thegodseye/gods-eye-quant"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -54,4 +54,5 @@ select = [
 
 [tool.pytest.ini_options]
 addopts = "--strict-markers --strict-config"
+pythonpath = ["src"]
 testpaths = ["tests"]
